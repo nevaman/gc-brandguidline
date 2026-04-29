@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GETCLIENTS.COM | Brand Guidelines</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            onyx: '#0B0B0B',
+                            white: '#FFFFFF',
+                            orange: '#FF6240',
+                            gray: '#1A1A1A',
+                            lightgray: '#F5F5F5'
+                        }
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                        montserrat: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth scrolling and base resets */
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: 'Montserrat', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        h1, h2, h3, h4, h5, h6, .font-poppins { 
+            font-family: 'Poppins', sans-serif; 
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #FF6240; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #e55839; }
+
+        /* Checkerboard pattern for transparent backgrounds */
+        .bg-checker {
+            background-color: #e5e5f7;
+            background-image:  linear-gradient(45deg, #c7c7c7 25%, transparent 25%, transparent 75%, #c7c7c7 75%, #c7c7c7), linear-gradient(45deg, #c7c7c7 25%, transparent 25%, transparent 75%, #c7c7c7 75%, #c7c7c7);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+        }
+
+        /* 10x Premium Upgrades */
+        .noise-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        .dark .noise-bg { opacity: 0.06; mix-blend-mode: overlay; }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .watermark-number {
+            position: absolute;
+            font-size: 16rem;
+            font-weight: 800;
+            line-height: 0.8;
+            opacity: 0.02;
+            top: -80px;
+            left: -40px;
+            pointer-events: none;
+            z-index: -1;
+            color: currentColor;
+            letter-spacing: -0.05em;
+        }
+        .dark .watermark-number { opacity: 0.04; }
+        
+        .glow-hover {
+            transition: all 0.3s ease;
+        }
+        .glow-hover:hover {
+            box-shadow: 0 0 40px -10px #FF6240;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-brand-white text-brand-onyx dark:bg-brand-onyx dark:text-brand-white antialiased min-h-screen flex flex-col md:flex-row selection:bg-brand-orange selection:text-white relative">
+    
+    <!-- Cinematic Noise Overlay -->
+    <div class="noise-bg"></div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="w-full md:w-64 lg:w-72 bg-brand-lightgray dark:bg-brand-gray md:h-screen md:sticky top-0 shrink-0 border-b md:border-b-0 md:border-r border-gray-200 dark:border-gray-800 z-50 flex flex-col justify-between">
+        <div>
+            <div class="p-6 md:p-8">
+                <!-- Authentic Logo Sidebar -->
+                <div class="mb-10 group cursor-pointer inline-block">
+                    <!-- Light Mode Logo -->
+                    <img src="GC-LOGO-HOR-B-O.png" alt="GetClients.com" class="h-6 w-auto block dark:hidden group-hover:scale-105 transition-transform origin-left object-contain">
+                    <!-- Dark Mode Logo -->
+                    <img src="GC-LOGO-HOR-W-O.png" alt="GetClients.com" class="h-6 w-auto hidden dark:block group-hover:scale-105 transition-transform origin-left object-contain">
+                </div>
+                
+                <ul class="space-y-2 font-poppins font-semibold text-sm tracking-wide">
+                    <li><a href="#ethos" class="flex items-center gap-3 py-2 px-3 rounded hover:text-brand-orange hover:bg-brand-white dark:hover:bg-brand-onyx transition-colors"><i data-lucide="target" class="w-4 h-4"></i> Ethos</a></li>
+                    <li><a href="#colors" class="flex items-center gap-3 py-2 px-3 rounded hover:text-brand-orange hover:bg-brand-white dark:hover:bg-brand-onyx transition-colors"><i data-lucide="palette" class="w-4 h-4"></i> Color System</a></li>
+                    <li><a href="#typography" class="flex items-center gap-3 py-2 px-3 rounded hover:text-brand-orange hover:bg-brand-white dark:hover:bg-brand-onyx transition-colors"><i data-lucide="type" class="w-4 h-4"></i> Typography</a></li>
+                    <li><a href="#logo" class="flex items-center gap-3 py-2 px-3 rounded hover:text-brand-orange hover:bg-brand-white dark:hover:bg-brand-onyx transition-colors"><i data-lucide="layout-template" class="w-4 h-4"></i> Logo System</a></li>
+                    <li><a href="#uiux" class="flex items-center gap-3 py-2 px-3 rounded hover:text-brand-orange hover:bg-brand-white dark:hover:bg-brand-onyx transition-colors"><i data-lucide="mouse-pointer-click" class="w-4 h-4"></i> UI & Buttons</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="p-6 md:p-8 border-t border-gray-200 dark:border-gray-800">
+            <button id="themeToggle" class="w-full flex items-center justify-center gap-2 bg-transparent border-2 border-brand-onyx dark:border-brand-white text-brand-onyx dark:text-brand-white py-3 px-4 font-poppins font-bold uppercase text-xs tracking-wider hover:bg-brand-onyx hover:text-brand-white dark:hover:bg-brand-white dark:hover:text-brand-onyx transition-colors">
+                <i data-lucide="sun-moon" class="w-4 h-4"></i> Toggle Mode
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-6 md:p-12 lg:p-20 overflow-y-auto relative z-10">
+        
+        <!-- Header Section -->
+        <header class="max-w-4xl mb-32 pt-8 reveal active">
+            <div class="inline-block border border-brand-orange text-brand-orange px-3 py-1 text-xs font-bold uppercase tracking-widest mb-8 rounded-sm bg-brand-orange/10 backdrop-blur-sm">V1.0.0 / Brand Bible</div>
+            <h1 class="text-6xl md:text-8xl lg:text-9xl font-extrabold uppercase tracking-tighter leading-[0.85] mb-8 relative">
+                The Master <br>
+                <span class="text-brand-orange relative inline-block mt-2">
+                    Guidelines
+                    <div class="absolute -bottom-2 left-0 w-full h-2 bg-brand-orange opacity-20"></div>
+                </span>
+            </h1>
+            <p class="text-xl md:text-3xl font-montserrat font-medium max-w-3xl opacity-80 leading-relaxed border-l-4 border-brand-orange pl-6 mt-12">
+                We build client acquisition systems, not art projects. Built on <strong class="text-brand-onyx dark:text-brand-white">ruthless efficiency</strong> and <strong class="text-brand-onyx dark:text-brand-white">measurable outcomes</strong>.
+            </p>
+        </header>
+
+        <!-- 1. Ethos -->
+        <section id="ethos" class="max-w-4xl mb-40 scroll-mt-24 relative z-10">
+            <div class="flex items-center gap-4 mb-12 border-b border-gray-200 dark:border-gray-800 pb-6 relative z-10">
+                <div class="w-12 h-12 bg-brand-orange flex items-center justify-center text-white font-bold text-xl rounded-sm shadow-[0_0_30px_-5px_rgba(255,98,64,0.4)]">01</div>
+                <h2 class="text-4xl font-bold uppercase tracking-tight">The Brand Ethos</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 relative z-10">
+                <div class="space-y-8">
+                    <p class="text-xl leading-relaxed">
+                        Every visual element, word, and interaction in our ecosystem exists to drive a singular outcome: <strong class="text-brand-orange border-b-2 border-brand-orange/30 pb-0.5">conversion</strong>. We do not engage in branding exercises for the sake of vanity.
+                    </p>
+                    <ul class="space-y-6">
+                        <li class="flex items-start gap-4 p-4 -ml-4 rounded-lg border border-transparent hover:border-gray-200 dark:hover:border-gray-800 hover:bg-brand-lightgray dark:hover:bg-brand-gray transition-all">
+                            <i data-lucide="zap" class="w-6 h-6 text-brand-orange shrink-0 mt-1"></i>
+                            <div><strong class="font-poppins uppercase text-sm block mb-1 tracking-wider">Direct</strong> <span class="opacity-80">We do not bury the lead.</span></div>
+                        </li>
+                        <li class="flex items-start gap-4 p-4 -ml-4 rounded-lg border border-transparent hover:border-gray-200 dark:hover:border-gray-800 hover:bg-brand-lightgray dark:hover:bg-brand-gray transition-all">
+                            <i data-lucide="shield-alert" class="w-6 h-6 text-brand-orange shrink-0 mt-1"></i>
+                            <div><strong class="font-poppins uppercase text-sm block mb-1 tracking-wider">Assertive</strong> <span class="opacity-80">Zero fluff. Absolute authority.</span></div>
+                        </li>
+                        <li class="flex items-start gap-4 p-4 -ml-4 rounded-lg border border-transparent hover:border-gray-200 dark:hover:border-gray-800 hover:bg-brand-lightgray dark:hover:bg-brand-gray transition-all">
+                            <i data-lucide="fast-forward" class="w-6 h-6 text-brand-orange shrink-0 mt-1"></i>
+                            <div><strong class="font-poppins uppercase text-sm block mb-1 tracking-wider">Frictionless</strong> <span class="opacity-80">If an element doesn't aid conversion, it gets cut.</span></div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-brand-onyx text-brand-white p-10 border border-gray-800 shadow-2xl flex flex-col justify-center relative overflow-hidden group rounded-sm">
+                    <div class="absolute top-0 right-0 w-48 h-48 bg-brand-orange blur-[120px] opacity-20 group-hover:opacity-40 transition-opacity duration-700 pointer-events-none"></div>
+                    <span class="font-poppins font-bold text-xs tracking-widest uppercase text-brand-orange mb-8 relative z-10 flex items-center gap-2 border-b border-gray-800 pb-4"><i data-lucide="crosshair" class="w-4 h-4"></i> The Messaging Matrix</span>
+                    <div class="text-3xl font-extrabold uppercase leading-tight font-poppins space-y-6 relative z-10">
+                        <div class="flex justify-between items-center group/item hover:translate-x-2 transition-transform cursor-default"><span>Clear</span> <span class="opacity-20 font-light text-brand-orange">></span> <span class="opacity-50 text-xl">Clever</span></div>
+                        <div class="flex justify-between items-center group/item hover:translate-x-2 transition-transform cursor-default"><span>Bold</span> <span class="opacity-20 font-light text-brand-orange">></span> <span class="opacity-50 text-xl">Safe</span></div>
+                        <div class="flex justify-between items-center group/item hover:translate-x-2 transition-transform cursor-default"><span>Action</span> <span class="opacity-20 font-light text-brand-orange">></span> <span class="opacity-50 text-xl">Explanation</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Color System -->
+        <section id="colors" class="max-w-5xl mb-32 scroll-mt-24">
+            <div class="flex items-center gap-4 mb-8 border-b-2 border-brand-orange pb-4">
+                <span class="text-brand-orange font-poppins font-bold text-xl">02</span>
+                <h2 class="text-3xl font-bold uppercase tracking-tight">Color System (70/20/10)</h2>
+            </div>
+            
+            <p class="text-lg mb-12 max-w-3xl">
+                Our visual system is high-contrast, structured, and minimizes noise. We operate on a strict 70/20/10 distribution to create depth, authority, and unmistakable action points.
+            </p>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- 70% Base -->
+                <div class="group">
+                    <div class="h-48 rounded-t-lg bg-[#0B0B0B] border border-gray-800 dark:border-gray-700 relative overflow-hidden flex flex-col justify-end p-4 shadow-lg">
+                        <div class="absolute inset-0 bg-white dark:bg-[#0B0B0B] transition-colors"></div>
+                        <div class="relative z-10 flex justify-between items-end mix-blend-difference text-white">
+                            <span class="font-poppins font-bold text-5xl opacity-20">70%</span>
+                            <span class="font-poppins font-bold uppercase tracking-widest text-sm">The Base</span>
+                        </div>
+                    </div>
+                    <div class="p-6 bg-brand-lightgray dark:bg-brand-gray rounded-b-lg border border-t-0 border-gray-200 dark:border-gray-800 h-[280px]">
+                        <h3 class="font-poppins font-bold text-xl mb-2">Absolute White <br>OR Deep Onyx</h3>
+                        <p class="font-mono text-sm mb-4 opacity-70">#FFFFFF / #0B0B0B</p>
+                        <p class="text-sm">The primary background. It dictates the canvas. It must be clean, expansive, and free of clutter.</p>
+                    </div>
+                </div>
+
+                <!-- 20% Contrast -->
+                <div class="group">
+                    <div class="h-48 rounded-t-lg bg-white dark:bg-white border border-gray-200 dark:border-gray-700 relative overflow-hidden flex flex-col justify-end p-4 shadow-lg">
+                        <div class="absolute inset-0 bg-[#0B0B0B] dark:bg-white transition-colors"></div>
+                        <div class="relative z-10 flex justify-between items-end mix-blend-difference text-white">
+                            <span class="font-poppins font-bold text-5xl opacity-20">20%</span>
+                            <span class="font-poppins font-bold uppercase tracking-widest text-sm">Contrast</span>
+                        </div>
+                    </div>
+                    <div class="p-6 bg-brand-lightgray dark:bg-brand-gray rounded-b-lg border border-t-0 border-gray-200 dark:border-gray-800 h-[280px]">
+                        <h3 class="font-poppins font-bold text-xl mb-2">Inverse of Base</h3>
+                        <p class="font-mono text-sm mb-4 opacity-70">#0B0B0B / #FFFFFF</p>
+                        <p class="text-sm">Used for primary typography, section separators, and structural elements. Creates necessary contrast for flawless readability.</p>
+                    </div>
+                </div>
+
+                <!-- 10% Action -->
+                <div class="group transform transition hover:-translate-y-2">
+                    <div class="h-48 rounded-t-lg bg-brand-orange relative overflow-hidden flex flex-col justify-end p-4 shadow-lg shadow-brand-orange/20">
+                        <div class="relative z-10 flex justify-between items-end text-white">
+                            <span class="font-poppins font-bold text-5xl opacity-30">10%</span>
+                            <span class="font-poppins font-bold uppercase tracking-widest text-sm">Action</span>
+                        </div>
+                    </div>
+                    <div class="p-6 bg-brand-lightgray dark:bg-brand-gray rounded-b-lg border border-t-0 border-brand-orange h-[280px]">
+                        <h3 class="font-poppins font-bold text-xl mb-2 text-brand-orange">Conversion Orange</h3>
+                        <p class="font-mono text-sm mb-4 opacity-70">#FF6240</p>
+                        <p class="text-sm">The lifeblood of our UI. Reserved <strong>exclusively</strong> for points of action: Primary CTAs, key buttons, and crucial links. If it’s orange, it is meant to be clicked.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Typography -->
+        <section id="typography" class="max-w-5xl mb-32 scroll-mt-24">
+            <div class="flex items-center gap-4 mb-8 border-b-2 border-brand-orange pb-4">
+                <span class="text-brand-orange font-poppins font-bold text-xl">03</span>
+                <h2 class="text-3xl font-bold uppercase tracking-tight">Typography</h2>
+            </div>
+            
+            <p class="text-lg mb-12 max-w-3xl">
+                No decorative styles. No mixing unapproved fonts. We rely on weight, scale, and spacing to establish a flawless visual hierarchy.
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Poppins -->
+                <div class="p-8 border border-gray-200 dark:border-gray-800 rounded-lg bg-brand-lightgray dark:bg-brand-gray transition-transform hover:scale-[1.02]">
+                    <div class="flex justify-between items-start mb-8 border-b border-gray-300 dark:border-gray-700 pb-4">
+                        <div>
+                            <h3 class="font-poppins font-bold text-2xl uppercase tracking-tight">Poppins</h3>
+                            <span class="text-sm uppercase tracking-widest opacity-60 font-bold">The Hook</span>
+                        </div>
+                        <div class="text-right text-sm">
+                            <p>Bold (600)</p>
+                            <p>Extra Bold (800)</p>
+                        </div>
+                    </div>
+                    <div class="space-y-6 font-poppins">
+                        <div>
+                            <span class="text-xs uppercase opacity-50 block mb-1">H1 - Extra Bold</span>
+                            <h1 class="text-5xl md:text-6xl font-extrabold leading-none tracking-tight">ATTENTION.</h1>
+                        </div>
+                        <div>
+                            <span class="text-xs uppercase opacity-50 block mb-1">H2 - Bold</span>
+                            <h2 class="text-3xl font-bold uppercase leading-tight">Scale Your Revenue</h2>
+                        </div>
+                        <div>
+                            <span class="text-xs uppercase opacity-50 block mb-1">H3 - Bold</span>
+                            <h3 class="text-xl font-bold">The exact framework to follow.</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Montserrat -->
+                <div class="p-8 border border-gray-200 dark:border-gray-800 rounded-lg bg-brand-lightgray dark:bg-brand-gray transition-transform hover:scale-[1.02]">
+                    <div class="flex justify-between items-start mb-8 border-b border-gray-300 dark:border-gray-700 pb-4">
+                        <div>
+                            <h3 class="font-poppins font-bold text-2xl uppercase tracking-tight">Montserrat</h3>
+                            <span class="text-sm uppercase tracking-widest opacity-60 font-bold">The Pitch</span>
+                        </div>
+                        <div class="text-right text-sm">
+                            <p>Regular (400)</p>
+                            <p>Medium (500)</p>
+                        </div>
+                    </div>
+                    <div class="space-y-6 font-montserrat">
+                        <div>
+                            <span class="text-xs uppercase opacity-50 block mb-1">Body - Medium</span>
+                            <p class="text-lg font-medium leading-relaxed">
+                                We introduce our system as the bridge between your specific problem and the exact, measurable result you want. 
+                            </p>
+                        </div>
+                        <div>
+                            <span class="text-xs uppercase opacity-50 block mb-1">Body - Regular</span>
+                            <p class="text-base leading-relaxed opacity-80">
+                                Clean, geometric, and highly readable. Used for paragraphs, descriptions, and supporting UI text. We do not over-explain. We tell them exactly what to do next.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Logo System -->
+        <section id="logo" class="max-w-5xl mb-32 scroll-mt-24">
+            <div class="flex items-center gap-4 mb-8 border-b-2 border-brand-orange pb-4">
+                <span class="text-brand-orange font-poppins font-bold text-xl">04</span>
+                <h2 class="text-3xl font-bold uppercase tracking-tight">Logo System</h2>
+            </div>
+            
+            <p class="text-lg mb-12 max-w-3xl">
+                Our logo is our stamp of authority. It must be treated with respect and given room to breathe. Minimum scale and clear space rules are non-negotiable.
+            </p>
+
+            <!-- Approved Configurations -->
+            <h3 class="font-poppins font-bold text-xl mb-6 uppercase tracking-wider">Approved Configurations</h3>
+            <div class="grid md:grid-cols-2 gap-6 mb-16">
+                <!-- Standard Lockup Mockup -->
+                <div class="bg-brand-lightgray dark:bg-brand-gray border border-gray-200 dark:border-gray-700 rounded-lg p-12 flex flex-col items-center justify-center min-h-[300px] relative group overflow-hidden">
+                    <span class="absolute top-4 left-4 text-xs font-bold uppercase bg-white dark:bg-black px-2 py-1 shadow-sm rounded z-10">Primary Lockup</span>
+                    
+                    <div class="relative z-10 my-4">
+                        <img src="GC-LOGO-B-O.png" alt="Primary Logo" class="h-28 lg:h-32 w-auto block dark:hidden drop-shadow-sm">
+                        <img src="GC-LOGO-W-O.png" alt="Primary Logo" class="h-28 lg:h-32 w-auto hidden dark:block drop-shadow-sm">
+                    </div>
+
+                    <!-- Clear space indicator -->
+                    <div class="absolute inset-8 border-4 border-dashed border-blue-400 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none bg-blue-400/5">
+                        <span class="absolute -top-3 left-4 text-blue-600 dark:text-blue-400 text-[10px] font-bold bg-white dark:bg-black px-1 uppercase tracking-wider">Clear Space Zone (1x Icon Height)</span>
+                    </div>
+                </div>
+
+                <!-- Horizontal / Mark Mockups -->
+                <div class="grid grid-rows-2 gap-6 min-h-[300px]">
+                    <div class="bg-brand-lightgray dark:bg-brand-gray border border-gray-200 dark:border-gray-700 rounded-lg p-6 flex items-center justify-center relative">
+                        <span class="absolute top-2 left-2 text-xs font-bold uppercase bg-white dark:bg-black px-2 py-1 shadow-sm rounded z-10">Horizontal</span>
+                        <div class="relative z-10">
+                            <img src="GC-LOGO-HOR-B-O.png" alt="Horizontal Logo" class="h-8 lg:h-10 w-auto block dark:hidden">
+                            <img src="GC-LOGO-HOR-W-O.png" alt="Horizontal Logo" class="h-8 lg:h-10 w-auto hidden dark:block">
+                        </div>
+                    </div>
+                    <div class="bg-brand-onyx rounded-lg p-6 flex items-center justify-center relative shadow-inner">
+                        <span class="absolute top-2 left-2 text-xs font-bold uppercase bg-brand-gray text-white px-2 py-1 shadow-sm rounded z-10">Mark Only (Dark BG)</span>
+                        <img src="GC-ICON-W-O.png" alt="Icon Mark" class="h-16 w-auto relative z-10 drop-shadow-md">
+                    </div>
+                </div>
+            </div>
+
+            <!-- The "Never Do This" List -->
+            <h3 class="font-poppins font-bold text-xl mb-6 uppercase tracking-wider text-red-500 flex items-center gap-2">
+                <i data-lucide="alert-triangle"></i> The "Never Do This" List
+            </h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Stretch Rule -->
+                <div class="border border-red-200 dark:border-red-900/30 bg-red-50 dark:bg-red-950/20 rounded p-6 flex flex-col items-center justify-center text-center relative overflow-hidden group min-h-[160px]">
+                    <div class="absolute inset-0 flex items-center justify-center opacity-10 group-hover:scale-110 transition-transform"><i data-lucide="x" class="w-32 h-32 text-red-500"></i></div>
+                    <div class="flex items-center gap-2 mb-4 opacity-70 relative z-10 scale-x-150 scale-y-75 mt-2">
+                        <img src="GC-LOGO-HOR-B-O.png" class="h-6 w-auto block dark:hidden" alt="Stretched Logo">
+                        <img src="GC-LOGO-HOR-W-O.png" class="h-6 w-auto hidden dark:block" alt="Stretched Logo">
+                    </div>
+                    <p class="text-xs font-bold uppercase text-red-600 dark:text-red-400 relative z-10 bg-white/70 dark:bg-black/70 px-2 py-1 rounded">Don't Stretch</p>
+                </div>
+                
+                <!-- Shadows Rule -->
+                <div class="border border-red-200 dark:border-red-900/30 bg-red-50 dark:bg-red-950/20 rounded p-6 flex flex-col items-center justify-center text-center relative overflow-hidden group min-h-[160px]">
+                    <div class="absolute inset-0 flex items-center justify-center opacity-10 group-hover:scale-110 transition-transform"><i data-lucide="x" class="w-32 h-32 text-red-500"></i></div>
+                    <div class="flex items-center gap-2 mb-4 relative z-10 mt-2" style="filter: drop-shadow(0 10px 8px rgba(0,0,0,0.6));">
+                        <img src="GC-LOGO-HOR-B-O.png" class="h-6 w-auto block dark:hidden" alt="Shadowed Logo">
+                        <img src="GC-LOGO-HOR-W-O.png" class="h-6 w-auto hidden dark:block" alt="Shadowed Logo">
+                    </div>
+                    <p class="text-xs font-bold uppercase text-red-600 dark:text-red-400 relative z-10 bg-white/70 dark:bg-black/70 px-2 py-1 rounded mt-2">No Shadows</p>
+                </div>
+
+                <!-- Alter Colors Rule -->
+                <div class="border border-red-200 dark:border-red-900/30 bg-red-50 dark:bg-red-950/20 rounded p-6 flex flex-col items-center justify-center text-center relative overflow-hidden group min-h-[160px]">
+                    <div class="absolute inset-0 flex items-center justify-center opacity-10 group-hover:scale-110 transition-transform"><i data-lucide="x" class="w-32 h-32 text-red-500"></i></div>
+                    <!-- Using CSS hue-rotation to demonstrate terrible unapproved colors -->
+                    <div class="flex items-center gap-2 mb-4 relative z-10 mt-2" style="filter: hue-rotate(200deg) saturate(1.5);">
+                        <img src="GC-LOGO-HOR-B-O.png" class="h-6 w-auto block dark:hidden" alt="Wrong Color Logo">
+                        <img src="GC-LOGO-HOR-W-O.png" class="h-6 w-auto hidden dark:block" alt="Wrong Color Logo">
+                    </div>
+                    <p class="text-xs font-bold uppercase text-red-600 dark:text-red-400 relative z-10 bg-white/70 dark:bg-black/70 px-2 py-1 rounded">Don't Alter Colors</p>
+                </div>
+
+                <!-- Busy Background Rule -->
+                <div class="border border-red-200 dark:border-red-900/30 bg-red-50 dark:bg-red-950/20 rounded p-6 flex flex-col items-center justify-center text-center relative overflow-hidden group min-h-[160px]" style="background-image: url('data:image/svg+xml;utf8,<svg width=\"20\" height=\"20\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 0h20v20H0z\" fill=\"%23e2e8f0\"/><path d=\"M0 0l20 20M20 0L0 20\" stroke=\"%23cbd5e1\" stroke-width=\"2\"/></svg>');">
+                    <div class="absolute inset-0 flex items-center justify-center opacity-20 group-hover:scale-110 transition-transform"><i data-lucide="x" class="w-32 h-32 text-red-500 bg-white/50 rounded-full"></i></div>
+                    <div class="flex items-center gap-2 mb-4 relative z-10 bg-white/10 p-2 backdrop-blur-[1px] mt-2">
+                        <img src="GC-LOGO-HOR-B-O.png" class="h-6 w-auto" alt="Logo on busy bg">
+                    </div>
+                    <p class="text-xs font-bold uppercase text-red-600 relative z-10 bg-white/90 dark:bg-black/90 px-2 py-1 rounded">No Busy BGs</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. UI & Buttons -->
+        <section id="uiux" class="max-w-5xl mb-12 scroll-mt-24">
+            <div class="flex items-center gap-4 mb-8 border-b-2 border-brand-orange pb-4">
+                <span class="text-brand-orange font-poppins font-bold text-xl">05</span>
+                <h2 class="text-3xl font-bold uppercase tracking-tight">The Conversion Directive</h2>
+            </div>
+            
+            <p class="text-lg mb-12 max-w-3xl">
+                Our interfaces are built for conversion, not passive browsing. One goal per section. Singular focus. If it distracts, remove it.
+            </p>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Button Architecture -->
+                <div class="p-8 border border-gray-200 dark:border-gray-800 rounded-lg bg-brand-lightgray dark:bg-brand-gray">
+                    <h3 class="font-poppins font-bold text-xl mb-6 uppercase tracking-wider">Button Architecture</h3>
+                    <div class="space-y-8">
+                        <div>
+                            <p class="text-sm uppercase opacity-50 mb-3 font-bold">Primary CTA (Light & Dark BG)</p>
+                            <div class="flex flex-col gap-4">
+                                <button class="bg-brand-orange text-white font-poppins font-bold uppercase tracking-widest py-5 px-8 w-full transition-all glow-hover flex items-center justify-center gap-3 group relative overflow-hidden rounded-sm">
+                                    <span class="relative z-10 flex items-center gap-2 drop-shadow-md">Book Your Strategy Call <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-2 transition-transform"></i></span>
+                                    <div class="absolute inset-0 bg-white/20 translate-y-[101%] group-hover:translate-y-0 transition-transform duration-300 ease-in-out"></div>
+                                </button>
+                                <button class="bg-brand-orange text-brand-onyx font-poppins font-bold uppercase tracking-widest py-5 px-8 w-full hover:text-white transition-all glow-hover flex items-center justify-center gap-3 group relative overflow-hidden rounded-sm">
+                                    <span class="relative z-10 flex items-center gap-2 drop-shadow-md">Get Started Now <i data-lucide="chevron-right" class="w-5 h-5 group-hover:translate-x-2 transition-transform"></i></span>
+                                    <div class="absolute inset-0 bg-[#0B0B0B] translate-y-[101%] group-hover:translate-y-0 transition-transform duration-300 ease-in-out"></div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p class="text-sm uppercase opacity-50 mb-3 font-bold">Secondary Action (Non-Orange)</p>
+                            <button class="bg-transparent border-2 border-brand-onyx dark:border-brand-white text-brand-onyx dark:text-brand-white font-poppins font-bold uppercase tracking-widest py-5 px-8 w-full hover:bg-brand-onyx hover:text-brand-white dark:hover:bg-brand-white dark:hover:text-brand-onyx transition-colors rounded-sm group flex items-center justify-center gap-2">
+                                View Case Studies <i data-lucide="external-link" class="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                            </button>
+                            <p class="text-xs mt-3 opacity-60 font-medium">Notice the lack of orange. Secondary buttons must never compete with the primary conversion goal.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Layout Principles -->
+                <div class="p-8 border border-gray-200 dark:border-gray-800 rounded-lg bg-[#0B0B0B] text-white flex flex-col justify-center">
+                    <h3 class="font-poppins font-bold text-xl mb-6 uppercase tracking-wider text-brand-orange flex items-center gap-2">
+                        <i data-lucide="help-circle" class="w-5 h-5"></i> The Ultimate Question
+                    </h3>
+                    <p class="text-2xl font-montserrat font-medium leading-relaxed italic mb-8">
+                        "Does this distract, confuse, or weaken the action?"
+                    </p>
+                    <div class="bg-red-500 text-white font-poppins font-bold uppercase tracking-widest py-4 px-6 text-center rounded-sm mb-4 opacity-50 relative overflow-hidden group cursor-pointer hover:opacity-100 transition-opacity">
+                        <span class="relative z-10 group-hover:opacity-0 transition-opacity">If yes</span>
+                        <div class="absolute inset-0 bg-red-600 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity font-extrabold text-xl tracking-widest">
+                            REMOVE IT.
+                        </div>
+                    </div>
+                    <ul class="space-y-4 text-sm mt-6 border-t border-gray-800 pt-6">
+                        <li class="flex items-center gap-3"><i data-lucide="crosshair" class="text-brand-orange w-4 h-4"></i> One Goal Per Section</li>
+                        <li class="flex items-center gap-3"><i data-lucide="crosshair" class="text-brand-orange w-4 h-4"></i> Singular Focus CTA</li>
+                        <li class="flex items-center gap-3"><i data-lucide="crosshair" class="text-brand-orange w-4 h-4"></i> Zero Wasted Motion</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="pt-12 border-t border-gray-200 dark:border-gray-800 mt-20 text-center opacity-50 font-poppins text-sm uppercase tracking-widest pb-8">
+            GETCLIENTS.COM © Confidential & Proprietary
+        </footer>
+    </main>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Theme Toggle Logic
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlElement.classList.toggle('dark');
+        });
+
+        // 10x Upgrades: Auto-inject Watermarks & Setup Scroll Reveals
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach((section, index) => {
+                // Wrap in reveal class
+                section.classList.add('reveal');
+                section.style.position = 'relative';
+                
+                // Add massive watermark behind each section
+                const numStr = String(index + 1).padStart(2, '0');
+                const watermark = document.createElement('div');
+                watermark.className = 'watermark-number font-poppins';
+                watermark.innerText = numStr;
+                section.insertBefore(watermark, section.firstChild);
+                
+                // Upgrade standard section headers dynamically (for sections 2, 3, 4, 5)
+                if (index > 0) {
+                    const headerDiv = section.querySelector('.border-b-2');
+                    if(headerDiv) {
+                        headerDiv.className = 'flex items-center gap-4 mb-12 border-b border-gray-200 dark:border-gray-800 pb-6 relative z-10';
+                        const numSpan = headerDiv.querySelector('span');
+                        const h2 = headerDiv.querySelector('h2');
+                        
+                        if(numSpan) {
+                            numSpan.className = 'w-12 h-12 bg-brand-orange flex items-center justify-center text-white font-bold text-xl rounded-sm shadow-[0_0_30px_-5px_rgba(255,98,64,0.4)] transition-transform hover:scale-110 cursor-default';
+                        }
+                        if(h2) {
+                            h2.className = 'text-4xl font-bold uppercase tracking-tight';
+                        }
+                    }
+                }
+            });
+
+            // Intersection Observer for scroll animations
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, i) => {
+                    if (entry.isIntersecting) {
+                        // Stagger the animation slightly
+                        setTimeout(() => {
+                            entry.target.classList.add('active');
+                        }, 100);
+                        observer.unobserve(entry.target); // Only animate once
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
